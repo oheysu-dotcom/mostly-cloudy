@@ -490,21 +490,74 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
 .archive-names li { transition: color var(--t-fast); }
 .archive-names li:hover { color: var(--pink); }
 
-/* Two columns of photos; extras at the end are hidden by script.js so the
-   photos never run longer than the list of names */
+/* Photos in justified pairs (built by script.js): each row shares one height
+   and fills the column edge to edge, so nothing is cropped or ragged */
 .archive-photos {
   grid-column: 6 / -1;
-  columns: 2;
-  column-gap: var(--gutter);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter);
 }
 
-.archive-photos img {
-  width: 100%;
-  margin-bottom: var(--gutter);
-  break-inside: avoid;
+.photo-row { display: flex; gap: var(--gutter); }
+
+.photo-row img {
+  flex: var(--ar, 1) 1 0;
+  width: 0;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: var(--ar, 1);
+  cursor: zoom-in;
+  transition: opacity var(--t-fast);
 }
 
-.archive-photos img[hidden] { display: none; }
+.photo-row:hover img { opacity: 0.82; }
+.photo-row img:hover, .photo-row img:focus-visible { opacity: 1; }
+
+/* --------------------------------------------------------------------------
+   Photo viewer: full screen over everything, photo shown whole
+   -------------------------------------------------------------------------- */
+
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--edge) + 3.5rem) var(--edge);
+  background: rgba(24, 24, 23, 0.86);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  animation: panel-in var(--t-med) var(--ease) both;
+}
+
+.viewer-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.viewer-close {
+  position: absolute;
+  top: calc(var(--edge) + var(--s-3));
+  right: calc(var(--edge) + var(--s-3));
+  margin: 0;
+  color: #fff;
+}
+
+.viewer-nav {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--edge) + var(--s-3));
+  transform: translateX(-50%);
+  display: flex;
+  gap: var(--s-1);
+}
+
+.viewer-count { min-width: 4.2em; text-align: center; font-variant-numeric: tabular-nums; }
 
 /* --------------------------------------------------------------------------
    Artists — the same spread as Events, so the two pages rhyme:
@@ -620,7 +673,7 @@ body:has(.overlay--archive) .overlay { bottom: calc(var(--edge) + var(--menu-h, 
 
 @media (max-width: 1024px) {
   .archive-names { grid-column: 1 / 6; }
-  .archive-photos { grid-column: 6 / -1; columns: 1; }
+  .archive-photos { grid-column: 6 / -1; }
 }
 
 /* --------------------------------------------------------------------------
@@ -639,14 +692,16 @@ body:has(.overlay--archive) .overlay { bottom: calc(var(--edge) + var(--menu-h, 
 
   .overlay-head { flex-wrap: wrap; row-gap: var(--s-2); }
 
-  .events { --poster-h: clamp(160px, calc(100cqh - 2 * var(--pad) - 3.4rem - 9rem), 440px); }
+  .events { --poster-h: clamp(160px, calc(100cqh - 2 * var(--pad) - 3.4rem - 9rem), 620px); }
   .event { flex-basis: 84%; grid-template-columns: 1fr; grid-template-rows: auto auto auto; }
   .event-poster { grid-row: auto; width: min(100%, calc(var(--poster-h) * 0.8)); }
   .event-title, .event-info { grid-column: 1; grid-row: auto; }
   .event-title { font-size: clamp(36px, 11vw, 56px); }
 
-  .archive-names { grid-column: 1 / 7; font-size: var(--fs-md); }
-  .archive-photos { grid-column: 7 / -1; columns: 1; }
+  /* Phones: names in two columns, then the photo rows full width below */
+  .archive-names { grid-column: 1 / -1; columns: 2; column-gap: var(--gutter); font-size: var(--fs-md); line-height: 1.12; }
+  .archive-names li { break-inside: avoid; }
+  .archive-photos { grid-column: 1 / -1; margin-top: var(--s-6); }
 
   /* Artists: one vertical scroll of every artist, under a sticky name bar */
   .roster { display: block; padding-top: 0; scroll-behavior: auto; }

@@ -268,22 +268,93 @@ var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
       el.textContent = Math.floor((today - start) / 864e5).toLocaleString("en-US");
     });
 
-    var names = archive.querySelector(".archive-names");
+    // Photos sit in justified pairs: both photos in a row share one height and
+    // together fill the column exactly, so edges and baselines line up and
+    // nothing is cropped. A leftover last photo gets a row of its own.
     var photos = archive.querySelector(".archive-photos");
-    if (!names || !photos) return;
+    if (!photos) return;
     var imgs = Array.prototype.slice.call(photos.querySelectorAll("img"));
-
-    function fit() {
-      imgs.forEach(function (img) { img.hidden = false; });
-      for (var i = imgs.length - 1; i >= 0; i--) {
-        if (photos.offsetHeight <= names.offsetHeight) break;
-        if (imgs[i].getAttribute("data-kind") === "solo") break;   // never drop the artists themselves
-        imgs[i].hidden = true;
-      }
+    photos.innerHTML = "";
+    for (var i = 0; i < imgs.length; i += 2) {
+      var row = document.createElement("div");
+      row.className = "photo-row";
+      imgs.slice(i, i + 2).forEach(function (img) {
+        img.style.setProperty("--ar", (img.getAttribute("width") / img.getAttribute("height")).toFixed(3));
+        row.appendChild(img);
+      });
+      photos.appendChild(row);
     }
-    window.addEventListener("resize", fit);
-    if (document.fonts) document.fonts.ready.then(fit);
-    fit();
+
+    imgs.forEach(function (img, n) {
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      img.setAttribute("aria-label", "View photo " + (n + 1) + " of " + imgs.length);
+      img.addEventListener("click", function () { openViewer(imgs, n); });
+      img.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openViewer(imgs, n); }
+      });
+    });
+  }
+
+  // Full-screen photo viewer for the archive: arrows or swipe to move,
+  // Esc, × or a click outside the photo to close
+  function openViewer(imgs, start) {
+    var index = start;
+    var box = document.createElement("div");
+    box.className = "viewer";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", "Photo viewer");
+    box.innerHTML =
+      '<img class="viewer-img" alt="">' +
+      '<button class="viewer-close close-x" type="button" aria-label="Close">×</button>' +
+      '<div class="viewer-nav">' +
+        '<button class="label" type="button" data-step="-1" aria-label="Previous photo"><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M11 6H2M5.5 2.5 2 6l3.5 3.5"/></svg></button>' +
+        '<span class="label viewer-count" aria-live="polite"></span>' +
+        '<button class="label" type="button" data-step="1" aria-label="Next photo"><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg></button>' +
+      '</div>';
+    var big = box.querySelector(".viewer-img");
+    var count = box.querySelector(".viewer-count");
+    var opener = document.activeElement;
+
+    function show(i) {
+      index = (i + imgs.length) % imgs.length;
+      big.src = imgs[index].getAttribute("src");
+      var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+      count.textContent = pad(index + 1) + " / " + pad(imgs.length);
+    }
+
+    function close() {
+      document.removeEventListener("keydown", onKey, true);
+      box.remove();
+      if (opener && opener.focus) opener.focus({ preventScroll: true });
+    }
+
+    function onKey(e) {
+      if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(); }
+      if (e.key === "ArrowRight") { e.preventDefault(); show(index + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(index - 1); }
+    }
+
+    box.addEventListener("click", function (e) {
+      var step = e.target.closest("[data-step]");
+      if (step) { show(index + +step.getAttribute("data-step")); return; }
+      if (e.target === box || e.target.closest(".viewer-close")) close();
+    });
+
+    var touchX = null;
+    box.addEventListener("touchstart", function (e) { touchX = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener("touchend", function (e) {
+      if (touchX === null) return;
+      var dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
+    document.addEventListener("keydown", onKey, true);
+    document.body.appendChild(box);
+    show(start);
+    box.querySelector(".viewer-close").focus({ preventScroll: true });
   }
 
   function setup(scope) {
