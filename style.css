@@ -501,35 +501,28 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
 .archive-names li { transition: color var(--t-fast); }
 .archive-names li:hover { color: var(--pink); }
 
-/* Photos in justified pairs (built by script.js): each row shares one height
-   and fills the column edge to edge, so nothing is cropped or ragged */
+/* A contact sheet: two columns of identical 4:5 frames, so every photo shares
+   the same edges and rhythm. The last, wide photo spans both columns. */
 .archive-photos {
   grid-column: 6 / -1;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--gutter);
 }
 
-/* No row is ever taller than the panel can show: a row that would be (two
-   portraits side by side) gets narrower instead, staying flush left */
-.photo-row {
-  display: flex;
-  gap: var(--gutter);
-  max-width: calc((100cqh - 6rem - 2 * var(--pad)) * var(--row-ar, 99) + var(--gutter));
-}
-
-.photo-row img {
-  flex: var(--ar, 1) 1 0;
-  width: 0;
-  min-width: 0;
+.archive-photos img {
+  width: 100%;
   height: auto;
-  aspect-ratio: var(--ar, 1);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
   cursor: zoom-in;
   transition: opacity var(--t-fast);
 }
 
-.photo-row:hover img { opacity: 0.82; }
-.photo-row img:hover, .photo-row img:focus-visible { opacity: 1; }
+.archive-photos img.wide { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+
+.archive-photos:hover img { opacity: 0.82; }
+.archive-photos img:hover, .archive-photos img:focus-visible { opacity: 1; }
 
 /* --------------------------------------------------------------------------
    Photo viewer: full screen over everything, photo shown whole

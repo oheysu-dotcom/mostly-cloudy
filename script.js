@@ -268,26 +268,9 @@ var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
       el.textContent = Math.floor((today - start) / 864e5).toLocaleString("en-US");
     });
 
-    // Photos sit in justified pairs: both photos in a row share one height and
-    // together fill the column exactly, so edges and baselines line up and
-    // nothing is cropped. A leftover last photo gets a row of its own.
     var photos = archive.querySelector(".archive-photos");
     if (!photos) return;
     var imgs = Array.prototype.slice.call(photos.querySelectorAll("img"));
-    photos.innerHTML = "";
-    for (var i = 0; i < imgs.length; i += 2) {
-      var row = document.createElement("div");
-      row.className = "photo-row";
-      var rowAr = 0;
-      imgs.slice(i, i + 2).forEach(function (img) {
-        var ar = img.getAttribute("width") / img.getAttribute("height");
-        rowAr += ar;
-        img.style.setProperty("--ar", ar.toFixed(3));
-        row.appendChild(img);
-      });
-      row.style.setProperty("--row-ar", rowAr.toFixed(3));
-      photos.appendChild(row);
-    }
 
     imgs.forEach(function (img, n) {
       img.tabIndex = 0;
