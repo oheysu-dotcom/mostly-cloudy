@@ -56,7 +56,8 @@
 html, body { height: 100%; }
 
 body {
-  background: var(--bg);
+  /* the video's still frame (pre-flipped to match), shown if the video can't play */
+  background: var(--bg) url("assets/video/background-still.jpg") center / cover no-repeat fixed;
   color: var(--text);
   font-family: var(--font);
   font-size: var(--fs-sm);
@@ -738,6 +739,35 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
 /* Very short windows: give the panel more of the screen */
 @media (max-height: 600px) and (min-width: 701px) {
   :root { --strip: 200px; }
+}
+
+/* Never show the browser's own play button over the background video */
+.backdrop::-webkit-media-controls,
+.backdrop::-webkit-media-controls-start-playback-button,
+.backdrop::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; }
+.backdrop.is-still { opacity: 0; }   /* the still frame behind it (the CSS background) shows instead */
+
+/* --------------------------------------------------------------------------
+   Phones and tablets: drop the effects that are expensive to redraw while
+   scrolling over a playing video (live blur behind panels, the grain filter,
+   the logo's glow), so scrolling stays smooth
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1024px), (hover: none) {
+  .overlay,
+  .viewer,
+  .roster-list {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .overlay { background: rgba(70, 69, 68, 0.9); }
+  .roster-list { background: rgb(70, 69, 68) !important; }
+  .viewer { background: rgba(20, 20, 19, 0.94); }
+  .grain { filter: none; }
+  .bouncer { filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.8)); }
+  .archive, .roster, .track { -webkit-overflow-scrolling: touch; }
+  .archive-photos img { transition: none; }
+  .archive-photos:hover img { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {

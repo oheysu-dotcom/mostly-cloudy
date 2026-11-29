@@ -24,7 +24,7 @@
       <feBlend in="grainOnShape" in2="SourceGraphic" mode="multiply"/>
     </filter>
   </svg>
-  <video class="backdrop" src="assets/video/background.mp4" poster="assets/video/background.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <video class="backdrop" data-src="assets/video/background.mp4" data-src-mobile="assets/video/background-mobile.mp4" poster="assets/video/background.jpg" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="auto" aria-hidden="true"></video>
   <img class="bouncer" src="assets/logo.png" alt="" aria-hidden="true">
 
   <!-- Clicking anywhere outside the panel goes back to the home page -->
@@ -144,15 +144,15 @@
         photo shows it whole.
       -->
       <div class="archive-photos">
-        <img src="assets/archive/p3150689.jpg" width="933" height="1400" alt="" loading="lazy">
-        <img src="assets/archive/dsc06067.jpg" width="933" height="1400" alt="" loading="lazy">
-        <img src="assets/archive/dsc02305.jpg" width="1400" height="933" alt="" style="object-position: 30% 50%;" loading="lazy">
-        <img src="assets/archive/v3150662.jpg" width="933" height="1400" alt="" loading="lazy">
-        <img src="assets/archive/n3150661.jpg" width="933" height="1400" alt="" loading="lazy">
-        <img src="assets/archive/dsc07266.jpg" width="1400" height="933" alt="" style="object-position: 50% 60%;" loading="lazy">
-        <img src="assets/archive/dsc06857.jpg" width="933" height="1400" alt="" loading="lazy">
-        <img src="assets/archive/crowd-red.jpg" width="1280" height="853" alt="" style="object-position: 48% 50%;" loading="lazy">
-        <img src="assets/archive/duo-decks.jpg" width="1024" height="682" alt="" class="wide" loading="lazy">
+        <img src="assets/archive/p3150689.jpg" srcset="assets/archive/p3150689-sm.jpg 600w, assets/archive/p3150689.jpg 933w" sizes="(max-width: 700px) 50vw, 25vw" decoding="async" width="933" height="1400" alt="" loading="lazy">
+        <img src="assets/archive/dsc06067.jpg" srcset="assets/archive/dsc06067-sm.jpg 600w, assets/archive/dsc06067.jpg 933w" sizes="(max-width: 700px) 50vw, 25vw" decoding="async" width="933" height="1400" alt="" loading="lazy">
+        <img src="assets/archive/dsc02305.jpg" srcset="assets/archive/dsc02305-sm.jpg 720w, assets/archive/dsc02305.jpg 1400w" sizes="(max-width: 700px) 50vw, 25vw" decoding="async" width="1400" height="933" alt="" style="object-position: 30% 50%;" loading="lazy">
+        <img src="assets/archive/v3150662.jpg" srcset="assets/archive/v3150662-sm.jpg 600w, assets/archive/v3150662.jpg 933w" sizes="(max-width: 700px) 50vw, 25vw" decoding="async" width="933" height="1400" alt="" loading="lazy">
+        <img src="assets/archive/n3150661.jpg" srcset="assets/archive/n3150661-sm.jpg 600w, assets/archive/n3150661.jpg 933w" sizes="(max-width: 700px) 50vw, 25vw" decoding="async" width="933" height="1400" alt="" loading="lazy">
+        <img src="assets/archive/dsc07266.jpg" srcset="assets/archive/dsc07266-sm.jpg 720w, assets/archive/dsc07266.jpg 1400w" sizes="(max-width: 700px) 50vw, 25vw" decoding="async" width="1400" height="933" alt="" style="object-position: 50% 60%;" loading="lazy">
+        <img src="assets/archive/dsc06857.jpg" srcset="assets/archive/dsc06857-sm.jpg 600w, assets/archive/dsc06857.jpg 933w" sizes="(max-width: 700px) 50vw, 25vw" decoding="async" width="933" height="1400" alt="" loading="lazy">
+        <img src="assets/archive/crowd-red.jpg" srcset="assets/archive/crowd-red-sm.jpg 720w, assets/archive/crowd-red.jpg 1280w" sizes="(max-width: 700px) 50vw, 25vw" decoding="async" width="1280" height="853" alt="" style="object-position: 48% 50%;" loading="lazy">
+        <img src="assets/archive/duo-decks.jpg" srcset="assets/archive/duo-decks-sm.jpg 720w, assets/archive/duo-decks.jpg 1024w" sizes="(max-width: 700px) 50vw, 25vw" decoding="async" width="1024" height="682" alt="" class="wide" loading="lazy">
       </div>
     </div>
   </section>

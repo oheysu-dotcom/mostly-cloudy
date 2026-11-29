@@ -1,13 +1,30 @@
 var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // ---------- Background video ----------
-// Loops on its own. For visitors who ask their device for less motion, it
-// holds still on its first frame instead.
+// Phones and tablets get a lighter copy of the video. Some phones refuse to
+// autoplay (iPhones in Low Power Mode, for example) and would show a big play
+// button: there the still frame stays up instead, and the video starts on the
+// first tap anywhere if it can. Visitors who ask for less motion get the still.
 (function () {
   var video = document.querySelector(".backdrop");
-  if (!video || !reduceMotion) return;
-  video.removeAttribute("autoplay");
-  video.pause();
+  if (!video) return;
+  if (reduceMotion) { video.removeAttribute("autoplay"); return; }
+
+  var small = window.matchMedia("(max-width: 1024px), (hover: none)").matches;
+  video.src = video.getAttribute(small ? "data-src-mobile" : "data-src");
+  video.muted = true;
+
+  function tryPlay() {
+    var p = video.play();
+    if (p && p.catch) p.catch(function () { video.classList.add("is-still"); });
+  }
+
+  video.addEventListener("playing", function () { video.classList.remove("is-still"); });
+  document.addEventListener("touchstart", function once() {
+    document.removeEventListener("touchstart", once);
+    if (video.paused) tryPlay();
+  }, { passive: true });
+  tryPlay();
 })();
 
 // ---------- Bouncing logo ----------
