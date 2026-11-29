@@ -278,10 +278,14 @@ var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     for (var i = 0; i < imgs.length; i += 2) {
       var row = document.createElement("div");
       row.className = "photo-row";
+      var rowAr = 0;
       imgs.slice(i, i + 2).forEach(function (img) {
-        img.style.setProperty("--ar", (img.getAttribute("width") / img.getAttribute("height")).toFixed(3));
+        var ar = img.getAttribute("width") / img.getAttribute("height");
+        rowAr += ar;
+        img.style.setProperty("--ar", ar.toFixed(3));
         row.appendChild(img);
       });
+      row.style.setProperty("--row-ar", rowAr.toFixed(3));
       photos.appendChild(row);
     }
 

@@ -499,7 +499,13 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
   gap: var(--gutter);
 }
 
-.photo-row { display: flex; gap: var(--gutter); }
+/* No row is ever taller than the panel can show: a row that would be (two
+   portraits side by side) gets narrower instead, staying flush left */
+.photo-row {
+  display: flex;
+  gap: var(--gutter);
+  max-width: calc((100cqh - 6rem - 2 * var(--pad)) * var(--row-ar, 99) + var(--gutter));
+}
 
 .photo-row img {
   flex: var(--ar, 1) 1 0;
@@ -660,12 +666,6 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
   letter-spacing: -0.012em;
   text-wrap: pretty;
 }
-
-/* The archive is long, so while it's open the panel takes most of the screen:
-   the intro steps aside and the menu drops to the bottom corner */
-body:has(.overlay--archive) .intro { display: none; }
-body:has(.overlay--archive) .menu { top: auto; bottom: var(--edge); }
-body:has(.overlay--archive) .overlay { bottom: calc(var(--edge) + var(--menu-h, 140px) + var(--s-3)); }
 
 /* --------------------------------------------------------------------------
    Tablet
