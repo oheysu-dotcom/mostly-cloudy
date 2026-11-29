@@ -401,19 +401,21 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
   grid-row: 1;
   align-self: start;
   container-type: inline-size;
-  display: flex;                    /* the highlight's top edge lines up with the poster's */
-  font-size: var(--fs-xl);
+  font-size: 0;                     /* no empty line above the title: its top meets the poster's */
   font-weight: 600;
 }
 
-/* The highlight hugs the words rather than filling the column */
+/* The highlight hugs the words line by line, so a two-line title like
+   "NYE Countdown" gets two snug bars instead of one big box */
 .event-title span {
-  font-size: min(1em, 17cqi);
-  line-height: 0.95;
+  font-size: min(var(--fs-xl), 17cqi);
+  line-height: 1.12;
   letter-spacing: -0.06em;
   background: var(--accent);
   color: var(--accent-text);
-  padding: 0.02em 0.1em 0.07em 0.04em;
+  padding: 0 0.1em 0 0.04em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .event-info {
@@ -434,7 +436,7 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
   letter-spacing: -0.045em;
 }
 
-.event-when { color: var(--pink); }
+.event-when { color: var(--when, var(--pink)); }
 
 /* --------------------------------------------------------------------------
    Archive — one big line of numbers, then every artist who has played
@@ -692,11 +694,11 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
 
   .overlay-head { flex-wrap: wrap; row-gap: var(--s-2); }
 
-  .events { --poster-h: clamp(160px, calc(100cqh - 2 * var(--pad) - 3.4rem - 9rem), 620px); }
+  .events { --poster-h: clamp(160px, calc(100cqh - 2 * var(--pad) - 3.4rem - 14rem), 620px); overflow-y: auto; }
   .event { flex-basis: 84%; grid-template-columns: 1fr; grid-template-rows: auto auto auto; }
   .event-poster { grid-row: auto; width: min(100%, calc(var(--poster-h) * 0.8)); }
   .event-title, .event-info { grid-column: 1; grid-row: auto; }
-  .event-title { font-size: clamp(36px, 11vw, 56px); }
+  .event-title span { font-size: clamp(36px, 11vw, 56px); }
 
   /* Phones: names in two columns, then the photo rows full width below */
   .archive-names { grid-column: 1 / -1; columns: 2; column-gap: var(--gutter); font-size: var(--fs-md); line-height: 1.12; }
