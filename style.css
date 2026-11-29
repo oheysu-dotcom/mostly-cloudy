@@ -438,6 +438,15 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
 
 .event-when { color: var(--when, var(--pink)); }
 
+/* Secondary venue detail, e.g. "+200 channels" */
+.event-venue small {
+  font-size: 0.42em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  opacity: 0.85;
+}
+
 /* --------------------------------------------------------------------------
    Archive — one big line of numbers, then every artist who has played
    (left) beside photos of them (right); the whole panel scrolls as one
