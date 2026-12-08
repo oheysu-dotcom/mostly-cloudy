@@ -129,7 +129,6 @@ button.label .arr { margin: 0; }
   object-fit: cover;
   object-position: center;
   background: var(--bg) url("assets/video/background.jpg") center / cover no-repeat;
-  transform: scaleY(-1);            /* flipped upside down: the top edge becomes the bottom */
   pointer-events: none;
 }
 
