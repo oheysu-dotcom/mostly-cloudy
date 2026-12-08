@@ -156,18 +156,29 @@ main {
 
 main > * { pointer-events: auto; }   /* ...except on the text and links */
 
-.intro {
+/* Intro + contact links in one smoked-glass box, bottom left (Figma: 431px
+   wide, 26/25px padding, black at 20%, background blur 20). Its height sets
+   --strip, so the menu lines up with its top and panels stop just above it. */
+.info {
   position: absolute;
   left: var(--edge);
-  top: calc(100% - var(--strip));   /* top edge sits on the split line */
-  /* three grid columns wide */
-  width: max(calc((100vw - 2 * var(--edge) - 11 * var(--gutter)) / 12 * 3.5 + 3 * var(--gutter)), 300px);
+  bottom: var(--edge);
+  width: min(431px, 100% - 2 * var(--edge));
+  padding: 25px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  background: rgba(0, 0, 0, 0.2);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.intro {
   font-weight: 500;
   font-size: clamp(14px, 0.35vw + 11px, 18px);
   line-height: 1.28;
   letter-spacing: -0.005em;
   text-wrap: pretty;
-  margin-top: -0.2em;               /* optical: cap height lines up with the menu */
 }
 
 .menu {
@@ -227,9 +238,6 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
 .menu .soon:focus { outline: none; }
 
 .contact {
-  position: absolute;
-  left: var(--edge);
-  bottom: var(--edge);
   list-style: none;
   display: flex;
   flex-direction: column;
@@ -690,7 +698,8 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
 @media (max-width: 700px), (max-width: 1024px) and (orientation: portrait) {
   :root { --strip: clamp(250px, 46vh, 420px); --gutter: 8px; }
 
-  .intro { width: calc(100% - 2 * var(--edge) - var(--menu-w, 150px) - var(--s-4)); font-size: 14px; }
+  .info { width: calc(100% - 2 * var(--edge) - var(--menu-w, 150px) - var(--s-3)); padding: 16px 16px; gap: 16px; }
+  .intro { font-size: 14px; }
 
   .has-overlay .intro { display: none; }
   .has-overlay .menu { top: auto; bottom: var(--edge); }
@@ -762,6 +771,7 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
     backdrop-filter: none !important;
   }
   .overlay { background: rgba(70, 69, 68, 0.9); }
+  .info { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(0, 0, 0, 0.32); }
   .roster-list { background: rgb(70, 69, 68) !important; }
   .viewer { background: rgba(20, 20, 19, 0.94); }
   .grain { filter: none; }

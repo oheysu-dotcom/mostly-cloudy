@@ -369,10 +369,18 @@ var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
   // On phones the panel stops just above the menu, so it needs the menu's size
   var menu = document.querySelector(".menu");
+  var info = document.querySelector(".info");
   function measureMenu() {
     if (!menu) return;
-    document.documentElement.style.setProperty("--menu-h", menu.offsetHeight + "px");
-    document.documentElement.style.setProperty("--menu-w", menu.offsetWidth + "px");
+    var root = document.documentElement.style;
+    root.setProperty("--menu-h", menu.offsetHeight + "px");
+    root.setProperty("--menu-w", menu.offsetWidth + "px");
+    // The bottom strip is as tall as the intro box, so the menu lines up with
+    // the box's top and panels stop just above it
+    if (info && info.offsetHeight) {
+      var edge = parseFloat(getComputedStyle(info).bottom) || 0;
+      root.setProperty("--strip", Math.max(info.offsetHeight + edge, 160) + "px");
+    }
   }
   window.addEventListener("resize", measureMenu);
   if (document.fonts) document.fonts.ready.then(measureMenu);
