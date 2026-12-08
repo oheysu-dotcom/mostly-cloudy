@@ -175,7 +175,7 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
 
 .intro {
   font-weight: 500;
-  font-size: clamp(14px, 0.35vw + 11px, 18px);
+  font-size: clamp(13px, 0.25vw + 10.5px, 15px);
   line-height: 1.28;
   letter-spacing: -0.005em;
   text-wrap: pretty;
@@ -699,7 +699,7 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
   :root { --strip: clamp(250px, 46vh, 420px); --gutter: 8px; }
 
   .info { width: calc(100% - 2 * var(--edge) - var(--menu-w, 150px) - var(--s-3)); padding: 16px 16px; gap: 16px; }
-  .intro { font-size: 14px; }
+  .intro { font-size: 13px; }
 
   .has-overlay .intro { display: none; }
   .has-overlay .menu { top: auto; bottom: var(--edge); }
