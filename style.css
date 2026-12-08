@@ -648,8 +648,10 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
 /* The photo sets the height of the spread and is never cropped
    (the photos are square, so their width equals their height) */
 .artist-photo {
-  width: min(var(--content-h), 34cqw);
+  width: auto;
   height: auto;
+  max-width: 34cqw;
+  max-height: var(--content-h);     /* fits the spread whatever the photo's shape */
 }
 
 /* Stretches to the photo's height, so the link lands on its bottom edge */
