@@ -239,9 +239,30 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
 
 .menu > a:hover, .menu > .soon:hover, .contact .bar:hover { color: var(--pink); }
 /* Hover: pink label. Open page: pink label, and the bar fades to pink at its end */
-.menu > a[aria-current="page"] {
-  color: var(--pink);
-  background: linear-gradient(90deg, #fff 58%, var(--pink) 100%);
+/* Open page: pink label, and pink fades in from whichever end of the bar has
+   the most empty space. script.js measures where the label sits (--ls/--le,
+   px from the bar's left edge) and picks the side, so the colour always
+   fades out to white a clear gap (--fade-gap) before the letters. */
+.menu > a { --fade-gap: 1.6em; --pink-0: rgba(231, 50, 122, 0); }
+
+.menu > a[aria-current="page"] { color: var(--pink); }
+
+.menu > a[aria-current="page"][data-fade="left"] {
+  background:
+    linear-gradient(to right,
+      var(--pink) 0,
+      rgba(231, 50, 122, 0.55) calc((var(--ls) - var(--fade-gap)) * 0.45),
+      var(--pink-0) calc(var(--ls) - var(--fade-gap))),
+    #fff;
+}
+
+.menu > a[aria-current="page"][data-fade="right"] {
+  background:
+    linear-gradient(to left,
+      var(--pink) 0,
+      rgba(231, 50, 122, 0.55) calc((100% - var(--le) - var(--fade-gap)) * 0.45),
+      var(--pink-0) calc(100% - var(--le) - var(--fade-gap))),
+    #fff;
 }
 
 /* Music and Shop aren't live yet: faded bar, not clickable */

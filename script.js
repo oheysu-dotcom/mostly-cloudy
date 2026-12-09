@@ -377,6 +377,20 @@ var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     root.setProperty("--menu-w", menu.offsetWidth + "px");
     // The menu sits just under the intro box, whatever its height
     if (info && info.offsetHeight) root.setProperty("--info-h", info.offsetHeight + "px");
+
+    // Where each menu label starts and ends inside its bar, and which side has
+    // more empty room: that's where the open page's pink fade goes
+    menu.querySelectorAll(":scope > a").forEach(function (bar) {
+      var text = Array.prototype.find.call(bar.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); });
+      if (!text) return;
+      var range = document.createRange();
+      range.selectNodeContents(text);
+      var t = range.getBoundingClientRect(), b = bar.getBoundingClientRect();
+      var ls = t.left - b.left, le = t.right - b.left;
+      bar.style.setProperty("--ls", ls + "px");
+      bar.style.setProperty("--le", le + "px");
+      bar.setAttribute("data-fade", ls > b.width - le ? "left" : "right");
+    });
   }
   window.addEventListener("resize", measureMenu);
   if (document.fonts) document.fonts.ready.then(measureMenu);
