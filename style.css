@@ -162,7 +162,7 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
 
 :root {
   --col: clamp(300px, 30vw, 431px);   /* width of the left column */
-  --bar-h: 23px;                       /* height of one menu/contact bar */
+  --bar-h: 21px;                       /* height of one menu/contact bar */
 }
 
 .info {
@@ -178,9 +178,9 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
 
 .intro {
   font-weight: 400;
-  font-size: clamp(14px, 0.5vw + 10px, 19px);
-  line-height: 1.24;
-  letter-spacing: -0.02em;
+  font-size: clamp(12.5px, 0.3vw + 9.5px, 15px);
+  line-height: 1.26;
+  letter-spacing: -0.015em;
   text-wrap: pretty;
 }
 
@@ -220,7 +220,7 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
   width: calc((var(--x1) - var(--x0)) * 1%);
   background: #fff;
   color: #111;
-  font-size: clamp(14px, 0.35vw + 11px, 18px);
+  font-size: clamp(12px, 0.25vw + 9.5px, 14px);
   font-weight: 700;
   line-height: var(--bar-h);
   letter-spacing: -0.01em;
@@ -246,18 +246,19 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
   background: linear-gradient(90deg, #fff 58%, var(--pink) 100%);
 }
 
-.menu .soon { cursor: default; }
+/* Music and Shop aren't live yet: faded bar, not clickable */
+.menu > .soon { cursor: default; background: rgba(255, 255, 255, 0.35); }
 
-/* "coming soon" appears to the right of the label on hover or tap */
+/* "coming soon" appears on hover/tap in the bar's empty stretch (--nx) */
 .menu .soon::after {
   content: "coming soon";
-  margin-left: 0.6em;
+  position: absolute;
+  top: 0;
+  left: calc((var(--nx) - var(--x0)) * var(--col) / 100);
   color: var(--pink);
-  font-size: 0.6em;
-  font-weight: 600;
-  letter-spacing: 0;
-  text-transform: none;
-  vertical-align: 0.15em;
+  font-size: 0.68em;
+  font-weight: 700;
+  letter-spacing: 0.01em;
   opacity: 0;
   transition: opacity var(--t-fast);
 }
@@ -267,9 +268,18 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
 
 .menu .soon:focus { outline: none; }
 
-/* Revealed email address, with a small pink "copied" note */
-.contact .is-revealed { color: var(--ink); text-transform: none; }
-.contact .copied { margin-left: 0.4em; color: var(--pink); animation: fade-note 2.5s ease forwards; }
+/* Revealed email address, with a small pink "copied" note: the bar grows to
+   fit the address instead of cutting it off */
+.contact .bar.is-revealed {
+  width: max-content;
+  min-width: calc((var(--x1) - var(--x0)) * 1%);
+  max-width: calc(100% - var(--x0) * 1%);
+  padding-right: 8px;
+  color: var(--ink);
+  text-transform: none;
+}
+.contact .bar.is-revealed::before { width: 8px; }
+.contact .copied { margin-left: 0.5em; color: var(--pink); font-size: 0.85em; text-transform: uppercase; animation: fade-note 2.5s ease forwards; }
 
 @keyframes fade-note { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
 
