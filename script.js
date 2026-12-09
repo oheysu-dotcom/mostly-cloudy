@@ -534,12 +534,12 @@ var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
       link.innerHTML = email + ' <span class="copied">copied</span>';
       if (navigator.clipboard) navigator.clipboard.writeText(email).catch(function () {});
 
-      // Go back to the short label after a while
+      // Go back to the short label after a few seconds
       clearTimeout(timer);
       timer = setTimeout(function () {
         link.classList.remove("is-revealed");
         link.innerHTML = original;
-      }, 8000);
+      }, 3000);
     });
   });
 })();
