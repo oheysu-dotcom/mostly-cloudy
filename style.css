@@ -172,7 +172,7 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
   top: var(--edge);
   left: var(--edge);
   width: var(--col);
-  padding: 0 4px 0 6px;              /* no vertical padding: the box hugs the text */
+  padding: 0;                        /* no padding: the box hugs the text on all sides */
   background: rgba(0, 0, 0, 0.2);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
@@ -183,8 +183,17 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
   font-size: clamp(12.5px, 0.3vw + 9.5px, 15px);
   line-height: 1.26;
   letter-spacing: -0.015em;
-  text-wrap: pretty;
+  /* Fully justified. script.js nudges the size a touch so the last line fills
+     the measure and can be justified too, so the block reads as a clean
+     rectangle with no short widow line. */
+  text-align: justify;
+  text-align-last: left;
+  -webkit-hyphens: manual;           /* never split the key words */
+  hyphens: manual;
+  word-spacing: -0.02em;
 }
+
+.intro.is-full { text-align-last: justify; }
 
 /* Mixed setting: regular, bold for the key claims, italic for the scope,
    bold italic to land the last line */
@@ -451,12 +460,15 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
   border-left: 1px solid var(--rule);
 }
 
+/* Posters are never cropped: they keep their own shape and scale to fit */
 .event-poster {
   grid-row: 1 / -1;
   width: 100%;
+  height: auto;
+  max-width: 100%;
   max-height: var(--poster-h);
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: left top;
 }
 
 /* The title column is its own container, so long titles scale to fit it */
@@ -525,9 +537,12 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
   .events:has(> .event:only-child) .event-poster {
     grid-column: 2;
     grid-row: 1 / -1;
-    width: auto;
-    height: var(--poster-h);
+    /* as tall as the panel allows, but never wider than 62% of it; the box
+       always matches the poster's own shape (--ar, set by script.js) */
+    width: min(62cqw, calc(var(--poster-h) * var(--ar, 0.8)));
+    height: auto;
     max-height: none;
+    max-width: none;
   }
   .events:has(> .event:only-child) .event-title { grid-column: 1; grid-row: 1; }
   .events:has(> .event:only-child) .event-title span { font-size: min(var(--fs-xl), 14cqi); }

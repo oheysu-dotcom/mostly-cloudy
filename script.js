@@ -362,6 +362,11 @@ var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
   }
 
   function setup(scope) {
+    // Each poster's own shape, so its frame always fits it exactly
+    scope.querySelectorAll(".event-poster").forEach(function (img) {
+      var w = +img.getAttribute("width"), h = +img.getAttribute("height");
+      if (w && h) img.style.setProperty("--ar", (w / h).toFixed(4));
+    });
     scope.querySelectorAll("[data-track]").forEach(setupTrack);
     scope.querySelectorAll(".roster").forEach(setupRoster);
     scope.querySelectorAll(".archive").forEach(setupArchive);
@@ -370,12 +375,57 @@ var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
   // On phones the panel stops just above the menu, so it needs the menu's size
   var menu = document.querySelector(".menu");
   var info = document.querySelector(".info");
+  // Width of the intro's last line as a share of the full measure
+  function lastLineFill(p) {
+    var walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), node, rects = [];
+    while ((node = walker.nextNode())) {
+      if (!node.textContent.trim()) continue;
+      var r = document.createRange(); r.selectNodeContents(node);
+      Array.prototype.push.apply(rects, Array.prototype.filter.call(r.getClientRects(), function (x) { return x.width > 1; }));
+    }
+    if (!rects.length) return 1;
+    var bottom = Math.max.apply(null, rects.map(function (x) { return x.bottom; }));
+    var line = rects.filter(function (x) { return bottom - x.bottom < 3; });
+    var left = Math.min.apply(null, line.map(function (x) { return x.left; }));
+    var right = Math.max.apply(null, line.map(function (x) { return x.right; }));
+    return (right - left) / p.getBoundingClientRect().width;
+  }
+
+  function fitIntro(p) {
+    p.classList.remove("is-full");
+    p.style.fontSize = ""; p.style.letterSpacing = "";
+    var base = parseFloat(getComputedStyle(p).fontSize);
+    var best = { size: base, track: "", fill: -1 };
+    // Try sizes from -6% to +3% and three trackings; keep the setting whose
+    // last line comes closest to filling the measure
+    outer:
+    for (var t = 0; t < 3; t++) {
+      var track = ["-0.015em", "-0.025em", "-0.005em"][t];
+      p.style.letterSpacing = track;
+      for (var k = -24; k <= 12; k++) {
+        var size = base * (1 + k * 0.0025);
+        p.style.fontSize = size + "px";
+        var fill = lastLineFill(p);
+        if (fill > best.fill && fill <= 1.001) best = { size: size, track: track, fill: fill };
+        if (best.fill > 0.97) break outer;
+      }
+    }
+    p.style.fontSize = best.size + "px";
+    p.style.letterSpacing = best.track;
+    p.classList.toggle("is-full", best.fill > 0.8);
+  }
+
   function measureMenu() {
     if (!menu) return;
     var root = document.documentElement.style;
     root.setProperty("--menu-h", menu.offsetHeight + "px");
     root.setProperty("--menu-w", menu.offsetWidth + "px");
     // The menu sits just under the intro box, whatever its height
+    // Typeset the intro: nudge its size within a few percent until the last
+    // line fills (nearly) the full measure, then justify that line too, so the
+    // block is a clean rectangle with no short widow line
+    var intro = info && info.querySelector(".intro");
+    if (intro) fitIntro(intro);
     if (info && info.offsetHeight) root.setProperty("--info-h", info.offsetHeight + "px");
 
     // Where each menu label starts and ends inside its bar, and which side has
