@@ -773,6 +773,68 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
   text-wrap: pretty;
 }
 
+/* Wide screens: names run across the top as the panel's header row; below,
+   the photo on the left and the bio set bold, justified and centred in the
+   right half, with the mix link centred under it */
+@media (min-width: 1025px), (min-width: 701px) and (orientation: landscape) {
+  .overlay--artists .overlay-head {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 0;
+    padding: var(--pad);
+    border: 0;
+    z-index: 2;
+  }
+  .overlay--artists .overlay-head h1 {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);
+  }
+  .roster {
+    --content-h: max(220px, calc(100cqh - 2 * var(--pad) - 5.5rem));
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--s-6);
+    padding-top: 0;
+  }
+  .roster-list {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--s-2) var(--s-5);
+    margin-right: 3rem;               /* clear of the × */
+    padding: var(--pad) 0 var(--s-4);
+    margin-bottom: var(--s-5);
+    border-bottom: 1px solid var(--rule);
+  }
+  .roster-name:first-child { margin-top: 0; }
+  .artist {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    min-height: var(--content-h);
+  }
+  .artist-photo { max-width: 100%; max-height: var(--content-h); }
+  .artist-text {
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-6);
+    padding: 0 var(--s-5);
+  }
+  .artist-bio {
+    max-width: 46ch;
+    margin-top: 0;
+    font-size: clamp(13px, 0.35vw + 9.5px, 16px);
+    font-weight: 700;
+    line-height: 1.28;
+    letter-spacing: -0.015em;
+    text-align: justify;
+    text-align-last: left;
+    hyphens: manual;
+  }
+}
+
 /* --------------------------------------------------------------------------
    Tablet
    -------------------------------------------------------------------------- */
@@ -835,7 +897,7 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
   .artist + .artist { margin-top: var(--s-6); padding-top: var(--s-6); border-top: 1px solid var(--rule); }
   .artist:last-child { padding-bottom: var(--s-5); }
   .artist-photo { width: 100%; height: auto; max-width: none; }
-  .artist-bio { margin-top: 0; font-size: var(--fs-sm); }
+  .artist-bio { margin-top: 0; font-size: var(--fs-sm); font-weight: 700; line-height: 1.3; text-align: justify; text-align-last: left; }
 }
 
 /* Very short windows: give the panel more of the screen */
