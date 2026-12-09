@@ -358,19 +358,21 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
 .overlay-head {
   flex: none;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: var(--s-3);
   margin: 0 var(--pad);
   padding: var(--pad) 0 var(--s-4);
   border-bottom: 1px solid var(--rule);
 }
 
+/* Page headings match the menu bars: same size, weight, tracking and caps */
 .overlay-head h1 {
   color: var(--pink);
-  font-size: var(--fs-md);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.025em;
+  font-size: clamp(10px, 0.25vw + 7.5px, 12px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
   outline: none;
 }
 
