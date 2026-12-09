@@ -819,7 +819,7 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-rows: auto 1fr;
     column-gap: var(--s-6);
-    padding: 0 calc(clamp(54px, 5vw, 76px) + var(--s-4)) var(--pad);
+    padding: 0 calc(clamp(40px, 3.4vw, 54px) + var(--s-5) + var(--s-4)) var(--pad);
   }
   .roster-list {
     grid-column: 1 / -1;
@@ -871,16 +871,17 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
   position: absolute;
   top: 50%;
   z-index: 2;
-  width: clamp(54px, 5vw, 76px);
+  width: clamp(40px, 3.4vw, 54px);
   padding: 0;
   transform: translateY(-50%);
   transition: transform var(--t-med) var(--ease);
 }
 .hand img { width: 100%; height: auto; display: block; }
-.hand--prev { left: calc(var(--s-3) * 0.5); }
-.hand--next { right: calc(var(--s-3) * 0.5); }
-.hand--prev:hover { transform: translate(-6px, -50%); }
-.hand--next:hover { transform: translate(6px, -50%); }
+/* inset from the panel edge, so even the hover nudge keeps clear space */
+.hand--prev { left: var(--s-5); }
+.hand--next { right: var(--s-5); }
+.hand--prev:hover { transform: translate(-4px, -50%); }
+.hand--next:hover { transform: translate(4px, -50%); }
 
 .overlay--artists { position: fixed; }
 .roster { position: relative; }
