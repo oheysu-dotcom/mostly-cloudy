@@ -234,6 +234,17 @@ var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
       });
     });
 
+    // Hand arrows step to the previous/next artist, wrapping around the ends
+    roster.querySelectorAll("[data-artist-step]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var step = +btn.getAttribute("data-artist-step");
+        var t = tabs[(index() + step + tabs.length) % tabs.length];
+        roster.dataset.dir = step > 0 ? "down" : "up";
+        if (stacked) { highlight(t); scrollToArtist(t); }
+        else select(t);
+      });
+    });
+
     roster.addEventListener("scroll", spy, { passive: true });
     if (stackedQuery.addEventListener) stackedQuery.addEventListener("change", applyMode);
     else stackedQuery.addListener(applyMode);
@@ -311,7 +322,7 @@ var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     box.setAttribute("aria-label", "Photo viewer");
     box.innerHTML =
       '<img class="viewer-img" alt="">' +
-      '<button class="viewer-close close-x" type="button" aria-label="Close">×</button>' +
+      '<button class="viewer-close close-x" type="button" aria-label="Close"><img src="assets/ui/close.png" alt="" width="75" height="75"></button>' +
       '<div class="viewer-nav">' +
         '<button class="label" type="button" data-step="-1" aria-label="Previous photo"><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M11 6H2M5.5 2.5 2 6l3.5 3.5"/></svg></button>' +
         '<span class="label viewer-count" aria-live="polite"></span>' +
