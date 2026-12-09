@@ -239,8 +239,12 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
 
 .contact .bar { color: #9a9a9a; }
 
-.menu > a:hover, .contact .bar:hover { color: var(--pink); }
-.menu > a[aria-current="page"] { background: var(--pink); color: #fff; }
+.menu > a:hover, .menu > .soon:hover, .contact .bar:hover { color: var(--pink); }
+/* Hover: pink label. Open page: pink label, and the bar fades to pink at its end */
+.menu > a[aria-current="page"] {
+  color: var(--pink);
+  background: linear-gradient(90deg, #fff 58%, var(--pink) 100%);
+}
 
 .menu .soon { cursor: default; }
 
