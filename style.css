@@ -20,16 +20,26 @@
   --panel-text: #1d1d1b;
   --panel-muted: rgba(29, 29, 27, 0.6);
   --rule: rgba(29, 29, 27, 0.14);
-  --label-text: #8d8d8d;
+  --label-text: #8d8d8d;          /* secondary ui: tags, contact bars */
   --ink: #1d1d1b;
 
   /* Type */
   --font: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
-  --fs-xs: clamp(11px, 0.25vw + 9.5px, 13px);     /* labels, metadata */
-  --fs-sm: clamp(12px, 0.2vw + 10px, 14px);       /* intro, bios, lineups */
-  --fs-md: clamp(17px, 0.6vw + 12px, 22px);       /* panel titles, venues */
-  --fs-lg: clamp(22px, 1.4vw + 12px, 36px);       /* roster names */
-  --fs-xl: clamp(40px, 5.2vw, 104px);             /* event titles */
+  /* Four type roles, used everywhere:
+       ui      caps, bold: menu bars, tabs, page headings, tags, buttons
+       body    regular (bold for bios): intro, bios, credits, small details
+       title   bold, tight: event title / venue / date, archive names
+       display bold, tight: the archive stat line only                       */
+  --t-ui: clamp(10px, 0.25vw + 7.5px, 12px);
+  --t-body: clamp(12.5px, 0.3vw + 9.5px, 15px);
+  --t-title: clamp(22px, 1.5vw + 10px, 34px);
+  --t-display: clamp(30px, 3.4vw, 64px);
+  /* older names, mapped onto the scale */
+  --fs-xs: var(--t-ui);
+  --fs-sm: var(--t-body);
+  --fs-md: var(--t-title);
+  --fs-lg: var(--t-title);
+  --fs-xl: var(--t-title);
 
   /* Space: a 4px base, with fluid steps for the larger gaps */
   --s-1: 4px;
@@ -59,7 +69,7 @@ body {
   background: var(--bg) url("assets/video/background-still.jpg") center / cover no-repeat fixed;
   color: var(--text);
   font-family: var(--font);
-  font-size: var(--fs-sm);
+  font-size: var(--t-body);
   line-height: 1.3;
   -webkit-font-smoothing: antialiased;
   overflow: hidden;   /* the page itself never scrolls; panels scroll inside */
@@ -77,14 +87,15 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 
 .label {
   display: inline-block;
-  padding: 0.08em 0.32em 0.1em;
+  padding: 0 0.4em;                  /* tags hug their text, like the menu bars */
   background: #fff;
   color: var(--label-text);
   font-family: var(--font);
-  font-size: var(--fs-xs);
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: 0.005em;
+  font-size: var(--t-ui);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
   text-decoration: none;
   white-space: nowrap;
   transition: color var(--t-fast), background-color var(--t-fast);
@@ -180,7 +191,7 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
 
 .intro {
   font-weight: 400;
-  font-size: clamp(12.5px, 0.3vw + 9.5px, 15px);
+  font-size: var(--t-body);
   line-height: 1.26;
   letter-spacing: -0.015em;
   /* Fully justified. script.js nudges the size a touch so the last line fills
@@ -230,7 +241,7 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
   width: calc((var(--x1) - var(--x0)) * 1%);
   background: #fff;
   color: #111;
-  font-size: clamp(10px, 0.25vw + 7.5px, 12px);
+  font-size: var(--t-ui);
   font-weight: 700;
   line-height: 1.12;                 /* no vertical padding: each bar hugs its text */
   letter-spacing: -0.01em;
@@ -247,7 +258,7 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
   width: calc((var(--lx) - var(--x0)) * var(--col) / 100);
 }
 
-.contact .bar { color: #9a9a9a; }
+.contact .bar { color: var(--label-text); }
 
 .menu > a:hover, .menu > .soon:hover, .contact .bar:hover { color: var(--pink); }
 /* Hover: pink label. Open page: pink label, and the bar fades to pink at its end */
@@ -368,7 +379,7 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
 /* Page headings match the menu bars: same size, weight, tracking and caps */
 .overlay-head h1 {
   color: var(--pink);
-  font-size: clamp(10px, 0.25vw + 7.5px, 12px);
+  font-size: var(--t-ui);
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.01em;
@@ -394,6 +405,7 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
 .overlay-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: flex-end;
   gap: var(--s-1);
   margin-left: auto;
@@ -481,14 +493,14 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
   align-self: start;
   container-type: inline-size;
   font-size: 0;                     /* no empty line above the title: its top meets the poster's */
-  font-weight: 600;
+  font-weight: 700;
 }
 
 /* Event titles: large, tight, in ink; the poster and the pink date carry the colour */
 .event-title span {
-  font-size: min(var(--fs-xl), 17cqi);
-  line-height: 1.12;
-  letter-spacing: -0.06em;
+  font-size: min(var(--t-title), 17cqi);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
   color: var(--panel-text);         /* plain ink on the paper panel: no highlight box */
 }
 
@@ -504,18 +516,18 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
 /* Venue and time share the titles' typeface; the time is set in pink */
 .event-venue,
 .event-when {
-  font-size: var(--fs-lg);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.045em;
+  font-size: var(--t-title);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
 }
 
 .event-when { color: var(--when, var(--pink)); }
 
 /* Secondary venue detail, e.g. "+200 channels" */
 .event-venue small {
-  font-size: 0.42em;
-  font-weight: 500;
+  font-size: var(--t-body);
+  font-weight: 400;
   letter-spacing: -0.01em;
   white-space: nowrap;
   opacity: 0.85;
@@ -543,9 +555,9 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
     max-width: none;
   }
   .events:has(> .event:only-child) .event-title { grid-column: 1; grid-row: 1; }
-  .events:has(> .event:only-child) .event-title span { font-size: min(var(--fs-xl), 14cqi); }
+  .events:has(> .event:only-child) .event-title span { font-size: var(--t-title); }
   .events:has(> .event:only-child) .event-info { grid-column: 1; grid-row: 3; }
-  .events:has(> .event:only-child) .event-venue small { display: block; margin-top: var(--s-2); font-size: 0.4em; }
+  .events:has(> .event:only-child) .event-venue small { display: block; margin-top: var(--s-2); }
 }
 
 /* --------------------------------------------------------------------------
@@ -566,10 +578,10 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
 .stat {
   grid-column: 1 / -1;
   margin-bottom: var(--s-3);
-  font-size: clamp(30px, 4.2vw, 84px);
-  font-weight: 600;
-  line-height: 0.95;
-  letter-spacing: -0.06em;
+  font-size: var(--t-display);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
   text-wrap: balance;
 }
 
@@ -583,8 +595,8 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
   gap: var(--s-1) var(--s-5);
   margin-bottom: var(--s-6);
   color: var(--panel-muted);
-  font-size: var(--fs-sm);
-  font-weight: 500;
+  font-size: var(--t-body);
+  font-weight: 400;
   line-height: 1.3;
 }
 
@@ -593,10 +605,10 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
 .archive-names {
   grid-column: 1 / 6;
   list-style: none;
-  font-size: var(--fs-lg);
-  font-weight: 600;
-  line-height: 1.04;
-  letter-spacing: -0.045em;
+  font-size: var(--t-title);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
 }
 
 .archive-names li { transition: color var(--t-fast); }
@@ -700,7 +712,7 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
   align-items: baseline;
   gap: 0.5em;
   color: var(--panel-text);
-  font-size: clamp(10px, 0.25vw + 7.5px, 12px);
+  font-size: var(--t-ui);
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.01em;
@@ -769,7 +781,7 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
   max-width: 44ch;
   margin-top: -0.28em;               /* optical: first line's caps meet the photo's top edge */
   color: var(--panel-text);
-  font-size: clamp(13px, min(1.35vw, 3.6cqh), 21px);
+  font-size: var(--t-body);
   line-height: 1.32;
   letter-spacing: -0.012em;
   text-wrap: pretty;
@@ -827,7 +839,7 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
   .artist-bio {
     max-width: 46ch;
     margin-top: 0;
-    font-size: clamp(13px, 0.35vw + 9.5px, 16px);
+    font-size: var(--t-body);
     font-weight: 700;
     line-height: 1.28;
     letter-spacing: -0.015em;
@@ -874,7 +886,7 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
 @media (max-width: 700px), (max-width: 1024px) and (orientation: portrait) {
   :root { --gutter: 8px; --col: calc(100vw - 2 * var(--edge)); }
 
-  .intro { font-size: 13px; }
+
 
   /* Panels take over the whole screen; × closes them */
   .overlay { left: var(--edge); }
@@ -885,12 +897,12 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
   .event { flex-basis: 84%; grid-template-columns: 1fr; grid-template-rows: auto auto auto; }
   .event-poster { grid-row: auto; width: min(100%, calc(var(--poster-h) * 0.8)); }
   .event-title, .event-info { grid-column: 1; grid-row: auto; }
-  .event-title span { font-size: clamp(36px, 11vw, 56px); }
+  .event-title span { font-size: var(--t-title); }
   .events:has(> .event:only-child) .event { flex-basis: 100%; }
   .events:has(> .event:only-child) .event-poster { width: 100%; }
 
   /* Phones: names in two columns, then the photo rows full width below */
-  .archive-names { grid-column: 1 / -1; columns: 2; column-gap: var(--gutter); font-size: var(--fs-md); line-height: 1.12; }
+  .archive-names { grid-column: 1 / -1; columns: 2; column-gap: var(--gutter); font-size: var(--t-title); line-height: 1.08; }
   .archive-names li { break-inside: avoid; }
   .archive-photos { grid-column: 1 / -1; margin-top: var(--s-6); }
 
@@ -919,7 +931,7 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
   .artist + .artist { margin-top: var(--s-6); padding-top: var(--s-6); border-top: 1px solid var(--rule); }
   .artist:last-child { padding-bottom: var(--s-5); }
   .artist-photo { width: 100%; height: auto; max-width: none; }
-  .artist-bio { margin-top: 0; font-size: var(--fs-sm); font-weight: 700; line-height: 1.3; text-align: justify; text-align-last: left; }
+  .artist-bio { margin-top: 0; font-size: var(--t-body); font-weight: 700; line-height: 1.3; text-align: justify; text-align-last: left; }
 }
 
 /* Very short windows: give the panel more of the screen */
