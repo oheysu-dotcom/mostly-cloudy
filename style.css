@@ -161,8 +161,7 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
    -------------------------------------------------------------------------- */
 
 :root {
-  --col: clamp(300px, 30vw, 431px);   /* width of the left column */
-  --bar-h: 21px;                       /* height of one menu/contact bar */
+  --col: clamp(260px, 25vw, 480px);   /* width of the left column: a quarter of the screen */
 }
 
 .info {
@@ -170,7 +169,7 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
   top: var(--edge);
   left: var(--edge);
   width: var(--col);
-  padding: 6px 0 6px 6px;
+  padding: 0 4px 0 6px;              /* no vertical padding: the box hugs the text */
   background: rgba(0, 0, 0, 0.2);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
@@ -215,14 +214,13 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
 .contact .bar {
   position: relative;
   display: block;
-  height: var(--bar-h);
   margin-left: calc(var(--x0) * 1%);
   width: calc((var(--x1) - var(--x0)) * 1%);
   background: #fff;
   color: #111;
-  font-size: clamp(12px, 0.25vw + 9.5px, 14px);
+  font-size: clamp(10px, 0.25vw + 7.5px, 12px);
   font-weight: 700;
-  line-height: var(--bar-h);
+  line-height: 1.12;                 /* no vertical padding: each bar hugs its text */
   letter-spacing: -0.01em;
   text-transform: uppercase;
   text-decoration: none;
@@ -256,9 +254,10 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
   top: 0;
   left: calc((var(--nx) - var(--x0)) * var(--col) / 100);
   color: var(--pink);
-  font-size: 0.68em;
+  font-size: max(8px, 0.72em);
   font-weight: 700;
   letter-spacing: 0.01em;
+  line-height: 1.55;
   opacity: 0;
   transition: opacity var(--t-fast);
 }
@@ -779,7 +778,7 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
 
 /* Very short windows: give the panel more of the screen */
 @media (max-height: 600px) and (min-width: 701px) {
-  :root { --bar-h: 21px; }
+  :root { --col: clamp(240px, 25vw, 480px); }
 }
 
 /* Never show the browser's own play button over the background video */
