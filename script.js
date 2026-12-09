@@ -375,12 +375,8 @@ var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     var root = document.documentElement.style;
     root.setProperty("--menu-h", menu.offsetHeight + "px");
     root.setProperty("--menu-w", menu.offsetWidth + "px");
-    // The bottom strip is as tall as the intro box, so the menu lines up with
-    // the box's top and panels stop just above it
-    if (info && info.offsetHeight) {
-      var edge = parseFloat(getComputedStyle(info).bottom) || 0;
-      root.setProperty("--strip", Math.max(info.offsetHeight + edge, 160) + "px");
-    }
+    // The menu sits just under the intro box, whatever its height
+    if (info && info.offsetHeight) root.setProperty("--info-h", info.offsetHeight + "px");
   }
   window.addEventListener("resize", measureMenu);
   if (document.fonts) document.fonts.ready.then(measureMenu);

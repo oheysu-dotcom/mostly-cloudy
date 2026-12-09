@@ -158,15 +158,9 @@
   </section>
 
   <main>
-    <nav class="menu" aria-label="Main">
-      <span class="soon" tabindex="0" aria-label="Music, coming soon">MUSIC</span>
-      <span class="soon" tabindex="0" aria-label="Shop, coming soon">SHOP</span>
-      <a href="artists.html">ARTISTS</a>
-      <a href="archive.html" aria-current="page">ARCHIVE</a>
-      <a href="events.html">EVENTS</a>
-    </nav>
-
-    <!-- Intro and contact links share one blurred box, bottom left -->
+    <!-- Left column: intro, then the menu, then the contact links at the bottom.
+         Each bar's --x0/--x1 are where it starts and ends across the column,
+         and --lx where its label sits, so the bars form a staggered stack. -->
     <div class="info">
       <p class="intro">
         Mostly Cloudy <strong>is a San Francisco-based creative house</strong> whose scope
@@ -175,13 +169,21 @@
         the Latin diaspora</strong>, Mostly Cloudy builds spaces where
         <strong><em>sounds, ideas, culture and art intersect.</em></strong>
       </p>
-
-      <ul class="contact">
-        <li><a class="label" href="mailto:talent@mostlycloudy.live" data-email="talent@mostlycloudy.live">artist inquiries <svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg></a></li>
-        <li><a class="label" href="mailto:hello@mostlycloudy.live" data-email="hello@mostlycloudy.live">other inquiries <svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg></a></li>
-        <li><a class="label" href="https://www.instagram.com/itsmostlycloudy/" target="_blank" rel="noopener">instagram <svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li>
-      </ul>
     </div>
+
+    <nav class="menu" aria-label="Main">
+      <span class="soon" tabindex="0" aria-label="Music, coming soon" style="--x0: 0; --x1: 81; --lx: 6;">Music</span>
+      <span class="soon" tabindex="0" aria-label="Shop, coming soon" style="--x0: 6; --x1: 100; --lx: 81;">Shop</span>
+      <a href="artists.html" style="--x0: 20; --x1: 61.5; --lx: 31;">Artists</a>
+      <a href="archive.html" aria-current="page" style="--x0: 37; --x1: 100; --lx: 71;">Archive</a>
+      <a href="events.html" style="--x0: 0; --x1: 100; --lx: 41;">Events</a>
+    </nav>
+
+    <ul class="contact">
+      <li><a class="bar" href="https://www.instagram.com/itsmostlycloudy/" target="_blank" rel="noopener" style="--x0: 6; --x1: 100; --lx: 20;">Instagram</a></li>
+      <li><a class="bar" href="mailto:talent@mostlycloudy.live" data-email="talent@mostlycloudy.live" style="--x0: 0; --x1: 53; --lx: 6;">Artist inquiries</a></li>
+      <li><a class="bar" href="mailto:hello@mostlycloudy.live" data-email="hello@mostlycloudy.live" style="--x0: 23; --x1: 77; --lx: 29;">Other inquiries</a></li>
+    </ul>
   </main>
 
   <script src="script.js"></script>

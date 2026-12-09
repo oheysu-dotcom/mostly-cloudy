@@ -2,13 +2,13 @@
    Mostly Cloudy — design system
    --------------------------------------------------------------------------
    Layout     The screen is split in two: a quiet field on top (where overlay
-              panels open) and a bottom strip holding the intro, menu and
+              panels open) and a left column holding the intro, menu and
               inquiries. Both sit on a 12-column grid inside --edge margins.
    Type       One family (Inter Tight), five sizes. Scale and weight carry
               hierarchy; the colored highlight labels carry category.
    Labels     The highlight-label is the site's signature: white for actions,
               the menu tabs share that look; pink marks where you are.
-   Layers     backdrop 0 · logo 1 · close-catcher 1 · strip 2 · panel 3
+   Layers     backdrop 0 · logo 1 · close-catcher 1 · left column 2 · panel 3
    ========================================================================== */
 
 :root {
@@ -43,7 +43,6 @@
   --edge: clamp(8px, 1.05vw, 16px);               /* outer page margin */
   --gutter: clamp(10px, 1vw, 16px);
   --pad: clamp(14px, 1.4vw, 24px);                /* inside panels */
-  --strip: clamp(210px, 36vh, 400px);             /* height of the bottom strip */
 
   /* Motion */
   --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
@@ -144,7 +143,7 @@ button.label .arr { margin: 0; }
 }
 
 /* --------------------------------------------------------------------------
-   Bottom strip: intro (left), menu (right), inquiries (bottom left)
+   Main layer (intro, menu, inquiries): see "Left column" below
    -------------------------------------------------------------------------- */
 
 main {
@@ -156,18 +155,22 @@ main {
 
 main > * { pointer-events: auto; }   /* ...except on the text and links */
 
-/* Intro + contact links in one smoked-glass box, bottom left (Figma: 431px
-   wide, 26/25px padding, black at 20%, background blur 20). Its height sets
-   --strip, so the menu lines up with its top and panels stop just above it. */
+/* --------------------------------------------------------------------------
+   Left column: intro box (top), staggered menu bars, staggered contact bars
+   (bottom). Panels open to the right of it.
+   -------------------------------------------------------------------------- */
+
+:root {
+  --col: clamp(300px, 30vw, 431px);   /* width of the left column */
+  --bar-h: 23px;                       /* height of one menu/contact bar */
+}
+
 .info {
   position: absolute;
+  top: var(--edge);
   left: var(--edge);
-  bottom: var(--edge);
-  width: min(431px, 100% - 2 * var(--edge));
-  padding: 25px 26px;
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
+  width: var(--col);
+  padding: 6px 0 6px 6px;
   background: rgba(0, 0, 0, 0.2);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
@@ -175,59 +178,82 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
 
 .intro {
   font-weight: 400;
-  font-size: clamp(13px, 0.25vw + 10.5px, 15px);
-  line-height: 1.28;
-  letter-spacing: -0.005em;
+  font-size: clamp(14px, 0.5vw + 10px, 19px);
+  line-height: 1.24;
+  letter-spacing: -0.02em;
   text-wrap: pretty;
 }
 
+/* Mixed setting: regular, bold for the key claims, italic for the scope,
+   bold italic to land the last line */
+.intro strong { font-weight: 700; }
+.intro em { font-style: italic; }
+
+/* Menu + contact: each item is a white bar that starts at --x0 and ends at
+   --x1 (percent of the column), with its label at --lx; the bars stack flush */
 .menu {
   position: absolute;
-  right: var(--edge);
-  top: calc(100% - var(--strip));
+  top: calc(var(--edge) + var(--info-h, 170px) + 12px);
+  left: var(--edge);
+  width: var(--col);
   display: flex;
-  align-items: flex-start;
-  gap: var(--s-1);
-  font-weight: 700;
-  font-size: clamp(13px, 0.45vw + 9.5px, 17px);
+  flex-direction: column;
 }
 
-.menu a,
-.menu .soon {
+.contact {
+  position: absolute;
+  bottom: var(--edge);
+  left: var(--edge);
+  width: var(--col);
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.menu > a,
+.menu > .soon,
+.contact .bar {
   position: relative;
   display: block;
-  writing-mode: vertical-rl;
-  text-orientation: upright;
-  letter-spacing: -0.14em;
-  line-height: 1.1;
-  padding: 0.25em 0 0.35em;
-  color: var(--label-text);
+  height: var(--bar-h);
+  margin-left: calc(var(--x0) * 1%);
+  width: calc((var(--x1) - var(--x0)) * 1%);
   background: #fff;
+  color: #111;
+  font-size: clamp(14px, 0.35vw + 11px, 18px);
+  font-weight: 700;
+  line-height: var(--bar-h);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
   text-decoration: none;
+  white-space: nowrap;
   transition: color var(--t-fast), background-color var(--t-fast);
 }
 
-/* Tabs match the inquiry buttons; pink marks hover and the open page */
-.menu a:hover { color: var(--pink); }
-.menu a[aria-current="page"] { color: #fff; background: var(--pink); }
+/* an empty spacer pushes the label to --lx */
+.menu > a::before, .menu > .soon::before, .contact .bar::before {
+  content: "";
+  display: inline-block;
+  width: calc((var(--lx) - var(--x0)) * var(--col) / 100);
+}
 
-.menu .soon { cursor: default; opacity: 0.7; }
+.contact .bar { color: #9a9a9a; }
 
-/* "coming soon" pops out under the column on hover or tap */
+.menu > a:hover, .contact .bar:hover { color: var(--pink); }
+.menu > a[aria-current="page"] { background: var(--pink); color: #fff; }
+
+.menu .soon { cursor: default; }
+
+/* "coming soon" appears to the right of the label on hover or tap */
 .menu .soon::after {
   content: "coming soon";
-  position: absolute;
-  top: calc(100% + var(--s-1));
-  right: 0;
-  writing-mode: horizontal-tb;
-  padding: 0.08em 0.32em 0.1em;
-  background: #fff;
-  color: var(--label-text);
-  font-size: var(--fs-xs);
-  font-weight: 500;
-  letter-spacing: 0.005em;
-  line-height: 1.25;
-  white-space: nowrap;
+  margin-left: 0.6em;
+  color: var(--pink);
+  font-size: 0.6em;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  vertical-align: 0.15em;
   opacity: 0;
   transition: opacity var(--t-fast);
 }
@@ -237,27 +263,14 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
 
 .menu .soon:focus { outline: none; }
 
-/* Mixed setting: regular, bold for the key claims, italic for the scope,
-   bold italic to land the last line */
-.intro strong { font-weight: 700; }
-.intro em { font-style: italic; }
-
-.contact {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--s-1);
-}
-
 /* Revealed email address, with a small pink "copied" note */
-.contact .is-revealed { color: var(--ink); white-space: nowrap; }
+.contact .is-revealed { color: var(--ink); text-transform: none; }
 .contact .copied { margin-left: 0.4em; color: var(--pink); animation: fade-note 2.5s ease forwards; }
 
 @keyframes fade-note { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
 
 /* --------------------------------------------------------------------------
-   Overlay panel — opens in the top field, never covers the bottom strip
+   Overlay panel — opens to the right of the left column
    -------------------------------------------------------------------------- */
 
 .overlay-close {
@@ -271,9 +284,9 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
   position: fixed;
   z-index: 3;
   top: var(--edge);
-  left: var(--edge);
+  left: calc(var(--edge) + var(--col) + var(--edge));
   right: var(--edge);
-  bottom: calc(var(--strip) + var(--s-3));
+  bottom: var(--edge);
   display: flex;
   flex-direction: column;
   background: var(--panel);
@@ -286,12 +299,13 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
 
 .overlay.is-leaving { animation: panel-out var(--t-fast) ease-in both; }
 
+/* The panel slides in from the right */
 @keyframes panel-in {
-  from { opacity: 0; transform: translateY(calc(-1 * var(--s-3))); }
+  from { opacity: 0; transform: translateX(var(--s-5)); }
 }
 
 @keyframes panel-out {
-  to { opacity: 0; transform: translateY(calc(-1 * var(--s-2))); }
+  to { opacity: 0; transform: translateX(var(--s-4)); }
 }
 
 /* Header stays put; the body below it scrolls */
@@ -696,19 +710,17 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
 }
 
 /* --------------------------------------------------------------------------
-   Phones: the strip gets taller; with a panel open, the intro steps aside
-   and the panel grows down to just above the menu
+   Phones and upright tablets: the left column spans the screen; panels
+   open full screen over it
    -------------------------------------------------------------------------- */
 
 @media (max-width: 700px), (max-width: 1024px) and (orientation: portrait) {
-  :root { --strip: clamp(250px, 46vh, 420px); --gutter: 8px; }
+  :root { --gutter: 8px; --col: calc(100vw - 2 * var(--edge)); }
 
-  .info { width: calc(100% - 2 * var(--edge) - var(--menu-w, 150px) - var(--s-3)); padding: 16px 16px; gap: 16px; }
   .intro { font-size: 13px; }
 
-  .has-overlay .intro { display: none; }
-  .has-overlay .menu { top: auto; bottom: var(--edge); }
-  .has-overlay .overlay { bottom: calc(var(--edge) + var(--menu-h, 140px) + var(--s-3)); }
+  /* Panels take over the whole screen; × closes them */
+  .overlay { left: var(--edge); }
 
   .overlay-head { flex-wrap: wrap; row-gap: var(--s-2); }
 
@@ -753,7 +765,7 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
 
 /* Very short windows: give the panel more of the screen */
 @media (max-height: 600px) and (min-width: 701px) {
-  :root { --strip: 200px; }
+  :root { --bar-h: 21px; }
 }
 
 /* Never show the browser's own play button over the background video */
@@ -775,7 +787,7 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
-  .overlay { background: rgba(70, 69, 68, 0.9); }
+  .overlay { background: rgb(70, 69, 68); }   /* solid: on phones it covers the column underneath */
   .info { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(0, 0, 0, 0.32); }
   .roster-list { background: rgb(70, 69, 68) !important; }
   .viewer { background: rgba(20, 20, 19, 0.94); }
