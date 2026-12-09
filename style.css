@@ -694,15 +694,17 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
   gap: var(--s-2);
 }
 
+/* Artist tabs share the menu bars' type: same size, weight, tracking, caps */
 .roster-name {
   display: flex;
   align-items: baseline;
-  gap: var(--s-2);
+  gap: 0.5em;
   color: var(--panel-text);
-  font-size: var(--fs-md);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.03em;
+  font-size: clamp(10px, 0.25vw + 7.5px, 12px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
   text-decoration: none;
   transition: color var(--t-fast);
 }
@@ -710,7 +712,7 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
 .roster-name:first-child { margin-top: -0.1em; }   /* optical: caps meet the photo's top edge */
 
 .roster-no {
-  font-size: var(--fs-xs);
+  font-size: 1em;
   font-weight: 500;
   letter-spacing: 0;
   color: var(--panel-muted);
