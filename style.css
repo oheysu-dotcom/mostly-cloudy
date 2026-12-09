@@ -483,17 +483,12 @@ main > * { pointer-events: auto; }   /* ...except on the text and links */
   font-weight: 600;
 }
 
-/* The highlight hugs the words line by line, so a two-line title like
-   "NYE Countdown" gets two snug bars instead of one big box */
+/* Event titles: large, tight, in ink; the poster and the pink date carry the colour */
 .event-title span {
   font-size: min(var(--fs-xl), 17cqi);
   line-height: 1.12;
   letter-spacing: -0.06em;
-  background: var(--accent);
-  color: var(--accent-text);
-  padding: 0 0.1em 0 0.04em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  color: var(--panel-text);         /* plain ink on the paper panel: no highlight box */
 }
 
 .event-info {
