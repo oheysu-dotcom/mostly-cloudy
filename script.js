@@ -299,6 +299,58 @@ var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     var photos = archive.querySelector(".archive-photos");
     if (!photos) return;
     var imgs = Array.prototype.slice.call(photos.querySelectorAll("img"));
+    var names = archive.querySelector(".archive-names");
+
+    // Two staggered columns: the left opens with an ornament, a pair of stars
+    // sits partway down; photos go to whichever column is shorter, then each
+    // column's photos are scaled (cropped a little if needed) so both columns
+    // end exactly on the last artist name
+    var orn = function (cls, html) { var d = document.createElement("div"); d.className = "orn " + cls; d.setAttribute("aria-hidden", "true"); d.innerHTML = html; return d; };
+    var topOrn = orn("orn--center", '<img class="o-frame" src="assets/orn/frame-b-lime.png" alt="">');
+    var midOrn = orn("orn--end", '<img class="o-star" src="assets/orn/star-lilac.png" alt=""><img class="o-star" src="assets/orn/star-pink.png" alt="">');
+    var colA = document.createElement("div"), colB = document.createElement("div");
+    colA.className = colB.className = "photo-col";
+    photos.innerHTML = "";
+    photos.appendChild(colA); photos.appendChild(colB);
+    var ratio = function (img) { return img.getAttribute("height") / img.getAttribute("width"); };
+    var hA = 0.35 / 0.46, hB = 0;                    // the top ornament counts as some height in A
+    imgs.forEach(function (img) {
+      var r = ratio(img);
+      if (hA <= hB) { colA.appendChild(img); hA += r / 0.46; } else { colB.appendChild(img); hB += r / 0.54; }
+    });
+    colA.insertBefore(topOrn, colA.firstChild);
+    var bImgs = colB.querySelectorAll("img");
+    if (bImgs.length > 1) colB.insertBefore(midOrn, bImgs[Math.ceil(bImgs.length / 2)]);
+    var aImgs = colA.querySelectorAll(":scope > img");
+    if (aImgs.length > 1) colA.insertBefore(orn("", '<img class="o-star" src="assets/orn/star-pink.png" alt=""><img class="o-frame" src="assets/orn/frame-a-lilac.png" alt="">'), aImgs[aImgs.length - 1]);
+
+    function fit() {
+      var stacked = window.matchMedia("(max-width: 700px), (max-width: 1024px) and (orientation: portrait)").matches;
+      photos.style.display = "";
+      [colA, colB].forEach(function (col) {
+        col.style.height = "";
+        col.querySelectorAll("img:not(.o-frame):not(.o-star)").forEach(function (img) { img.style.height = ""; });
+      });
+      if (stacked || !names) return;
+      var target = names.getBoundingClientRect().bottom - photos.getBoundingClientRect().top;
+      [colA, colB].forEach(function (col) {
+        var pics = Array.prototype.slice.call(col.querySelectorAll(":scope > img"));
+        if (!pics.length) return;
+        var gap = parseFloat(getComputedStyle(col).rowGap) || 0;
+        var fixed = 0;
+        Array.prototype.forEach.call(col.children, function (el) { if (el.tagName !== "IMG") fixed += el.offsetHeight; });
+        var avail = target - fixed - gap * (col.children.length - 1);
+        var w = col.clientWidth, natural = pics.reduce(function (t, p) { return t + w * ratio(p); }, 0);
+        // photos grow at most 30% (a light crop); any space left is spread
+        // between the items, so the column still lands exactly on the last name
+        var k = Math.max(0.75, Math.min(1.3, avail / natural));
+        pics.forEach(function (p) { p.style.height = (w * ratio(p) * k) + "px"; });
+        col.style.height = target + "px";
+      });
+    }
+    window.addEventListener("resize", fit);
+    if (document.fonts) document.fonts.ready.then(fit);
+    fit();
 
     imgs.forEach(function (img, n) {
       img.tabIndex = 0;
@@ -461,7 +513,7 @@ var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
   var PAGES = /(^|\/)(index|events|archive|artists)\.html$/;
 
   function swapTo(url, push) {
-    return fetch(url).then(function (r) {
+    return fetch(url, { cache: "no-cache" }).then(function (r) {
       if (!r.ok) throw new Error(r.status);
       return r.text();
     }).then(function (text) {
